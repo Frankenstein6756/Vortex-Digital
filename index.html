@@ -365,3 +365,215 @@
         }
 
         footer {
+    padding: 4rem 8%;
+    text-align: center;
+    border-top: 1px solid var(--border-glow);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="logo-container">
+        <div class="vortex-logo"></div>
+        <div class="logo-text">VORTEX<span>DIGITAL</span></div>
+    </a>
+    <a href="mailto:your-email@example.com" class="btn" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Hire Me</a>
+</nav>
+
+<section class="hero">
+    <h1>Production-Grade <br>Web <span>Engineering</span></h1>
+    <p>I build lightning-fast web applications, dynamic interactive platforms, and clean UI components customized for performance.</p>
+    <a href="#samples" class="btn">Launch Live Code Sandbox</a>
+</section>
+
+<section class="samples-section" id="samples">
+    <div class="section-header">
+        <h2>Functional <span>Prototypes</span></h2>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="preview-pane">
+                <div class="pane-tag">vortex-cart-module</div>
+            </div>
+            <div class="card-meta">
+                <h3>Dynamic E-Commerce Engine</h3>
+                <p>Real-time client-side calculation pipeline featuring fluid node mutations.</p>
+                <button class="btn" style="width:100%; padding:0.7rem;" onclick="openSandbox('shop')">Launch Live Sample &rarr;</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="preview-pane">
+                <div class="pane-tag">vortex-data-stream</div>
+            </div>
+            <div class="card-meta">
+                <h3>Analytics Streaming UI</h3>
+                <p>Reactive chart component architectures paired with automated layout states.</p>
+                <button class="btn" style="width:100%; padding:0.7rem;" onclick="openSandbox('dash')">Launch Live Sample &rarr;</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="preview-pane">
+                <div class="pane-tag">vortex-auth-node</div>
+            </div>
+            <div class="card-meta">
+                <h3>Secure Interactive Portal</h3>
+                <p>Live responsive feedback tracking complex inputs instantly on the client.</p>
+                <button class="btn" style="width:100%; padding:0.7rem;" onclick="openSandbox('auth')">Launch Live Sample &rarr;</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="sandboxModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Component View</h3>
+            <button class="modal-close" onclick="closeSandbox()">&times;</button>
+        </div>
+        <div class="live-demo-viewport" id="viewportTarget">
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Vortex Digital. Engineered for performance.</p>
+</footer>
+
+<script>
+    let cartCount = 1;
+    const itemPrice = 299;
+
+    function openSandbox(type) {
+        const container = document.getElementById('viewportTarget');
+        const modalTitle = document.getElementById('modalTitle');
+        container.innerHTML = ''; 
+        
+        if(type === 'shop') {
+            modalTitle.innerText = "Module: Real-Time Checkout Pipeline";
+            container.innerHTML = `
+                <div class="shop-container">
+                    <h3 style="margin-bottom:1rem; border-bottom:1px solid #333; padding-bottom:0.5rem;">Vortex Checkout</h3>
+                    <div class="shop-item">
+                        <div>
+                            <h4>Premium Developer Framework Kit</h4>
+                            <p style="font-size:0.8rem; color:#666;">Standard Commercial License</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <button class="counter-btn" onclick="updateCart(-1)">-</button>
+                            <span id="cartQty" style="font-weight:bold; min-width:15px; text-align:center;">1</span>
+                            <button class="counter-btn" onclick="updateCart(1)">+</button>
+                        </div>
+                    </div>
+                    <div style="margin-top:1.5rem; display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem;">
+                        <span>Total:</span>
+                        <span style="color:var(--neon-red);" id="cartTotal">$299.00</span>
+                    </div>
+                    <button class="btn" style="width:100%; margin-top:1.5rem; font-size:0.9rem;" onclick="alert('Simulation Action: Checkout Success!')">Execute Secure Order</button>
+                </div>
+            `;
+            cartCount = 1; 
+        } 
+        
+        else if(type === 'dash') {
+            modalTitle.innerText = "Module: Reactive Analytics Array";
+            container.innerHTML = `
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div class="dash-grid">
+                        <div class="dash-card"><h5>API Requests</h5><h2 style="color:var(--neon-red); margin-top:0.3rem;">412.8k</h2></div>
+                        <div class="dash-card"><h5>Server Load</h5><h2 id="cpuNode" style="color:var(--neon-red); margin-top:0.3rem;">24%</h2></div>
+                        <div class="dash-card"><h5>Latency</h5><h2 style="color:var(--neon-red); margin-top:0.3rem;">14ms</h2></div>
+                    </div>
+                    <h4 style="margin-bottom:0.8rem; font-size:0.9rem; color:var(--text-dim);">Live Load Profiler Graph</h4>
+                    <div class="bar-chart">
+                        <div class="bar" id="b1"></div><div class="bar" id="b2"></div>
+                        <div class="bar" id="b3"></div><div class="bar" id="b4"></div>
+                        <div class="bar" id="b5"></div><div class="bar" id="b6"></div>
+                    </div>
+                    <button class="btn" style="margin-top:1.5rem; padding:0.6rem 1.5rem; font-size:0.85rem;" onclick="regenerateMetrics()">Inject Data Frame</button>
+                </div>
+            `;
+            setTimeout(regenerateMetrics, 100);
+        } 
+        
+        else if(type === 'auth') {
+            modalTitle.innerText = "Module: Reactive Interface Controller";
+            container.innerHTML = `
+                <div class="form-box">
+                    <h3 style="margin-bottom:1.5rem;">Access Gate Control</h3>
+                    <div class="input-group">
+                        <label>System Identifier (Email)</label>
+                        <input type="text" placeholder="admin@vortex.digital">
+                    </div>
+                    <div class="input-group">
+                        <label>Access Key (Try entering a password)</label>
+                        <input type="password" id="passInput" oninput="checkKeyStrength(this.value)" placeholder="••••••••">
+                        <div class="strength-meter"><div class="strength-bar" id="strengthBar"></div></div>
+                        <span id="strengthText" style="font-size:0.75rem; color:#666; display:block; margin-top:0.3rem;">Awaiting input...</span>
+                    </div>
+                    <button class="btn" style="width:100%; font-size:0.9rem;" onclick="alert('Simulation: Configuration Node Secured.')">Authorize Connection</button>
+                </div>
+            `;
+        }
+
+        document.getElementById('sandboxModal').style.display = 'flex';
+    }
+
+    function closeSandbox() {
+        document.getElementById('sandboxModal').style.display = 'none';
+    }
+
+    function updateCart(amount) {
+        cartCount += amount;
+        if(cartCount < 1) cartCount = 1;
+        document.getElementById('cartQty').innerText = cartCount;
+        document.getElementById('cartTotal').innerText = "$" + (cartCount * itemPrice).toFixed(2);
+    }
+
+    function regenerateMetrics() {
+        const bars = ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'];
+        bars.forEach(id => {
+            const barNode = document.getElementById(id);
+            if(barNode) {
+                const randomHeight = Math.floor(Math.random() * 85) + 15;
+                barNode.style.height = randomHeight + "%";
+            }
+        });
+        const cpuNode = document.getElementById('cpuNode');
+        if(cpuNode) {
+            cpuNode.innerText = Math.floor(Math.random() * 40) + 12 + "%";
+        }
+    }
+
+    function checkKeyStrength(val) {
+        const bar = document.getElementById('strengthBar');
+        const text = document.getElementById('strengthText');
+        if(!bar || !text) return;
+
+        if(val.length === 0) {
+            bar.style.width = "0%"; bar.style.backgroundColor = "#333";
+            text.innerText = "Awaiting input..."; text.style.color = "#666";
+        } else if(val.length < 5) {
+            bar.style.width = "30%"; bar.style.backgroundColor = "#ff003c";
+            text.innerText = "Weak Configuration Key"; text.style.color = "#ff003c";
+        } else if(val.length < 10) {
+            bar.style.width = "65%"; bar.style.backgroundColor = "#ffaa00";
+            text.innerText = "Moderate Integrity Profile"; text.style.color = "#ffaa00";
+        } else {
+            bar.style.width = "100%"; bar.style.backgroundColor = "#00ff66";
+            text.innerText = "High-Security Access Cryptography Verified"; text.style.color = "#00ff66";
+        }
+    }
+
+    window.onclick = function(e) {
+        let modal = document.getElementById('sandboxModal');
+        if (e.target == modal) modal.style.display = "none";
+    }
+</script>
+</body>
+</html>
